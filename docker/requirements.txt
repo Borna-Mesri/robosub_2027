@@ -1,0 +1,14 @@
+numpy
+pyserial
+bluerobotics-ping
+python-dotenv
+pyyaml
+simple-pid
+circle-fit
+smbus
+crcmod
+shapely
+transforms3d
+# The current code uses the DepthAI v2 API (XLinkIn, setBlobPath). Pin to 2.x until we port the camera code.
+# Confirm the exact version on the subs with: pip3 show depthai
+depthai<3
