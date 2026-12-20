@@ -28,4 +28,4 @@ testing_data/
 
 # virtualenv
 venv/
-.venv/
+.venv/!docker/requirements.txt

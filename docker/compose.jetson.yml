@@ -1,0 +1,26 @@
+# Jetson (one file for both subs). Pick the sub with an env file:
+#   docker compose --env-file docker/env/graey.env -f docker/compose.jetson.yml up -d --build
+#   docker compose --env-file docker/env/graey.env -f docker/compose.jetson.yml exec auv bash
+services:
+  auv:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      args:
+        BASE_IMAGE: ${BASE_IMAGE:?set BASE_IMAGE in the env file}
+        PIP_OPENCV: "0"
+    image: robosub-auv:${SUB:?set SUB in the env file}
+    container_name: auv-${SUB}
+    runtime: nvidia
+    network_mode: host      # simplest for ROS 2 discovery
+    privileged: true        # USB/serial access (cameras, Pixhawk, DVL, modems)
+    environment:
+      SUB: ${SUB}
+      ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-0}
+    volumes:
+      - ..:/home/inspiration/robosub_2026
+      - /dev:/dev
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+    command: sleep infinity

@@ -1,0 +1,19 @@
+# Laptop / Mac development: no hardware, just ROS 2 Humble + your code.
+#   docker compose -f docker/compose.dev.yml up -d --build
+#   docker compose -f docker/compose.dev.yml exec dev bash
+services:
+  dev:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      args:
+        BASE_IMAGE: ros:humble
+        PIP_OPENCV: "1"
+    image: robosub-dev:humble
+    environment:
+      SUB: graey
+    volumes:
+      - ..:/home/inspiration/robosub_2026
+    stdin_open: true
+    tty: true
+    command: sleep infinity
